@@ -1,0 +1,43 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.page-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.page-title {
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.table thead th {
+    background-color: #f1f3f5;
+}
+
+.action-links a {
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+.section-actions {
+    margin-bottom: 20px;
+}
+
+.report-meta {
+    color: #6c757d;
+    margin-bottom: 20px;
+}

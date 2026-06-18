@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Log Maintenance</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <div class="page-container" style="max-width: 850px;">
+        <h1 class="page-title">Log Maintenance</h1>
+
+        <a th:href="@{/maintenance}" class="btn btn-outline-secondary mb-3">Back to Maintenance</a>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/maintenance/save}" th:object="${maintenanceForm}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Equipment</label>
+                <select th:field="*{equipmentId}" class="form-select">
+                    <option value="">-- Select Equipment --</option>
+                    <option th:each="equipment : ${equipmentList}"
+                            th:value="${equipment.id}"
+                            th:text="${equipment.assetTag + ' - ' + equipment.type}">
+                    </option>
+                </select>
+                <div class="text-danger" th:if="${#fields.hasErrors('equipmentId')}" th:errors="*{equipmentId}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Maintenance Date</label>
+                <input type="date" th:field="*{maintenanceDate}" class="form-control">
+                <div class="text-danger" th:if="${#fields.hasErrors('maintenanceDate')}" th:errors="*{maintenanceDate}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Issue</label>
+                <textarea th:field="*{issue}" class="form-control" rows="4"></textarea>
+                <div class="text-danger" th:if="${#fields.hasErrors('issue')}" th:errors="*{issue}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Action Taken</label>
+                <textarea th:field="*{actionTaken}" class="form-control" rows="4"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Performed By</label>
+                <input type="text" th:field="*{performedBy}" class="form-control">
+                <div class="text-danger" th:if="${#fields.hasErrors('performedBy')}" th:errors="*{performedBy}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select th:field="*{status}" class="form-select">
+                    <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
+                </select>
+                <div class="text-danger" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Maintenance Log</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
